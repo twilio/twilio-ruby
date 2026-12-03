@@ -57,6 +57,7 @@ module Twilio
                     # @param [Array[String]] recording_status_callback_event The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
                     # @param [String] trim Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
                     # @param [String] caller_id The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+                    # @param [String] caller_display_name The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
                     # @param [String] machine_detection_speech_threshold The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
                     # @param [String] machine_detection_speech_end_threshold The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
                     # @param [String] machine_detection_silence_timeout The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -97,6 +98,7 @@ module Twilio
                       recording_status_callback_event: :unset, 
                       trim: :unset, 
                       caller_id: :unset, 
+                      caller_display_name: :unset, 
                       machine_detection_speech_threshold: :unset, 
                       machine_detection_speech_end_threshold: :unset, 
                       machine_detection_silence_timeout: :unset, 
@@ -138,6 +140,7 @@ module Twilio
                             'RecordingStatusCallbackEvent' => Twilio.serialize_list(recording_status_callback_event) { |e| e },
                             'Trim' => trim,
                             'CallerId' => caller_id,
+                            'CallerDisplayName' => caller_display_name,
                             'MachineDetectionSpeechThreshold' => machine_detection_speech_threshold,
                             'MachineDetectionSpeechEndThreshold' => machine_detection_speech_end_threshold,
                             'MachineDetectionSilenceTimeout' => machine_detection_silence_timeout,
@@ -194,6 +197,7 @@ module Twilio
                     # @param [Array[String]] recording_status_callback_event The recording status events that will trigger calls to the URL specified in `recording_status_callback`. Can be: `in-progress`, `completed` and `absent`. Defaults to `completed`. Separate  multiple values with a space.
                     # @param [String] trim Whether to trim any leading and trailing silence from the recording. Can be: `trim-silence` or `do-not-trim` and the default is `trim-silence`.
                     # @param [String] caller_id The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.
+                    # @param [String] caller_display_name The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.
                     # @param [String] machine_detection_speech_threshold The number of milliseconds that is used as the measuring stick for the length of the speech activity, where durations lower than this value will be interpreted as a human and longer than this value as a machine. Possible Values: 1000-6000. Default: 2400.
                     # @param [String] machine_detection_speech_end_threshold The number of milliseconds of silence after speech activity at which point the speech activity is considered complete. Possible Values: 500-5000. Default: 1200.
                     # @param [String] machine_detection_silence_timeout The number of milliseconds of initial silence after which an `unknown` AnsweredBy result will be returned. Possible Values: 2000-10000. Default: 5000.
@@ -234,6 +238,7 @@ module Twilio
                       recording_status_callback_event: :unset, 
                       trim: :unset, 
                       caller_id: :unset, 
+                      caller_display_name: :unset, 
                       machine_detection_speech_threshold: :unset, 
                       machine_detection_speech_end_threshold: :unset, 
                       machine_detection_silence_timeout: :unset, 
@@ -275,6 +280,7 @@ module Twilio
                             'RecordingStatusCallbackEvent' => Twilio.serialize_list(recording_status_callback_event) { |e| e },
                             'Trim' => trim,
                             'CallerId' => caller_id,
+                            'CallerDisplayName' => caller_display_name,
                             'MachineDetectionSpeechThreshold' => machine_detection_speech_threshold,
                             'MachineDetectionSpeechEndThreshold' => machine_detection_speech_end_threshold,
                             'MachineDetectionSilenceTimeout' => machine_detection_silence_timeout,

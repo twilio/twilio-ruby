@@ -252,6 +252,7 @@ module Twilio
                         @uri = "/Services/#{@solution[:service_sid]}/Builds/#{@solution[:sid]}"
 
                         # Dependents
+                        @build_status_details = nil
                         @build_status = nil
                     end
                     ##
@@ -332,6 +333,17 @@ module Twilio
                         )
                     end
 
+                    ##
+                    # Access the build_status_details
+                    # @return [BuildStatusDetailList]
+                    # @return [BuildStatusDetailContext]
+                    def build_status_details
+                        BuildStatusDetailContext.new(
+                                @version,
+                                @solution[:service_sid],
+                                @solution[:sid]
+                                )
+                    end
                     ##
                     # Access the build_status
                     # @return [BuildStatusList]
@@ -627,6 +639,13 @@ module Twilio
                     def fetch
 
                         context.fetch
+                    end
+
+                    ##
+                    # Access the build_status_details
+                    # @return [build_status_details] build_status_details
+                    def build_status_details
+                        context.build_status_details
                     end
 
                     ##

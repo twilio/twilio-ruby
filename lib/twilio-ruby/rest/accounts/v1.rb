@@ -27,6 +27,7 @@ module Twilio
                     @compliance_signals_check = nil
                     @credentials = nil
                     @messaging_geopermissions = nil
+                    @messaging_sms_pumping_protection = nil
                     @safelist = nil
                     @secondary_auth_token = nil
                 end
@@ -69,6 +70,11 @@ module Twilio
                 # @return [Twilio::REST::Accounts::V1::MessagingGeopermissionsList]
                 def messaging_geopermissions
                     @messaging_geopermissions ||= MessagingGeopermissionsList.new self
+                end
+                ##
+                # @return [Twilio::REST::Accounts::V1::MessagingSmsPumpingProtectionList]
+                def messaging_sms_pumping_protection
+                    @messaging_sms_pumping_protection ||= MessagingSmsPumpingProtectionList.new self
                 end
                 ##
                 # @return [Twilio::REST::Accounts::V1::SafelistList]

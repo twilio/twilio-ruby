@@ -21,16 +21,32 @@ module Twilio
                 
                     class InsightsQueryRequest
                             # @param [domain]: [String] The business domain to execute the query against
+                            # @param [properties]: [QueryList.InsightsQueryRequestProperties] 
                             # @param [query]: [QueryList.QueryDefinition] 
-                        attr_accessor :domain, :query
+                        attr_accessor :domain, :properties, :query
                         def initialize(payload)
                                 @domain = payload["domain"]
+                                @properties = payload["properties"]
                                 @query = payload["query"]
                         end
                         def to_json(options = {})
                         {
                                 "domain": @domain,
+                                "properties": @properties,
                                 "query": @query,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class InsightsQueryRequestProperties
+                            # @param [timezone]: [String] Optional IANA timezone identifier used to evaluate and group time-based fields. Defaults to `UTC`.
+                        attr_accessor :timezone
+                        def initialize(payload)
+                                @timezone = payload["timezone"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "timezone": @timezone,
                         }.to_json(options)
                         end
                     end
@@ -331,6 +347,43 @@ module Twilio
                         
                     end
                     ##
+                    # Delete the QueryJobInstance
+                    # @return [Boolean] True if delete succeeds, false otherwise
+                    def delete
+
+                        headers = Twilio::Values.of({'Content-Type' => 'application/x-www-form-urlencoded', })
+                        
+                        
+                        
+                        response = @version.delete_with_metadata('DELETE', @uri, headers: headers)
+                        QueryJobInstance.new(
+                          @version,
+                          response.body,
+                            operation_id: @solution[:operation_id],
+                        )
+                        
+                    end
+
+                    ##
+                    # Delete the QueryJobInstanceMetadata
+                    # @return [Boolean] True if delete succeeds, false otherwise
+                    def delete_with_metadata
+
+                        headers = Twilio::Values.of({'Content-Type' => 'application/x-www-form-urlencoded', })
+                        
+                        
+                        
+                          response = @version.delete_with_metadata('DELETE', @uri, headers: headers)
+                          queryJob_instance = QueryJobInstance.new(
+                              @version,
+                              response.body,
+                              account_sid: @solution[:account_sid],
+                              sid: @solution[:sid],
+                          )
+                          QueryJobInstanceMetadata.new(@version, queryJob_instance, response.headers, response.status_code)
+                    end
+
+                    ##
                     # Fetch the QueryJobInstance
                     # @return [QueryJobInstance] Fetched QueryJobInstance
                     def fetch
@@ -625,6 +678,14 @@ module Twilio
                         @properties['result_retention_period']
                     end
                     
+                    ##
+                    # Delete the QueryJobInstance
+                    # @return [Boolean] True if delete succeeds, false otherwise
+                    def delete
+
+                        context.delete
+                    end
+
                     ##
                     # Fetch the QueryJobInstance
                     # @return [QueryJobInstance] Fetched QueryJobInstance

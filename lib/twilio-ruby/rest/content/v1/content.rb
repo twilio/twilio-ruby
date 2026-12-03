@@ -72,7 +72,15 @@ module Twilio
                             # @param [code]: [String] 
                             # @param [webview_size]: [WebviewSizeType] 
                             # @param [digitable_line]: [String] 
-                        attr_accessor :type, :title, :url, :phone, :id, :code, :webview_size, :digitable_line
+                            # @param [latitude]: [String] 
+                            # @param [longitude]: [String] 
+                            # @param [label]: [String] 
+                            # @param [start_time]: [String] RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+                            # @param [end_time]: [String] RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+                            # @param [event_title]: [String] 
+                            # @param [event_description]: [String] 
+                            # @param [fallback_url]: [String] 
+                        attr_accessor :type, :title, :url, :phone, :id, :code, :webview_size, :digitable_line, :latitude, :longitude, :label, :start_time, :end_time, :event_title, :event_description, :fallback_url
                         def initialize(payload)
                                 @type = payload["type"]
                                 @title = payload["title"]
@@ -82,6 +90,14 @@ module Twilio
                                 @code = payload["code"]
                                 @webview_size = payload["webview_size"]
                                 @digitable_line = payload["digitable_line"]
+                                @latitude = payload["latitude"]
+                                @longitude = payload["longitude"]
+                                @label = payload["label"]
+                                @start_time = payload["start_time"]
+                                @end_time = payload["end_time"]
+                                @event_title = payload["event_title"]
+                                @event_description = payload["event_description"]
+                                @fallback_url = payload["fallback_url"]
                         end
                         def to_json(options = {})
                         {
@@ -93,6 +109,14 @@ module Twilio
                                 "code": @code,
                                 "webview_size": @webview_size,
                                 "digitable_line": @digitable_line,
+                                "latitude": @latitude,
+                                "longitude": @longitude,
+                                "label": @label,
+                                "startTime": @start_time,
+                                "endTime": @end_time,
+                                "eventTitle": @event_title,
+                                "eventDescription": @event_description,
+                                "fallbackURL": @fallback_url,
                         }.to_json(options)
                         end
                     end
@@ -697,7 +721,15 @@ module Twilio
                             # @param [code]: [String] 
                             # @param [webview_size]: [WebviewSizeType] 
                             # @param [digitable_line]: [String] 
-                        attr_accessor :type, :title, :url, :phone, :id, :code, :webview_size, :digitable_line
+                            # @param [latitude]: [String] 
+                            # @param [longitude]: [String] 
+                            # @param [label]: [String] 
+                            # @param [start_time]: [String] RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+                            # @param [end_time]: [String] RFC 3339 timestamp, for CALENDAR_EVENT (RCS only).
+                            # @param [event_title]: [String] 
+                            # @param [event_description]: [String] 
+                            # @param [fallback_url]: [String] 
+                        attr_accessor :type, :title, :url, :phone, :id, :code, :webview_size, :digitable_line, :latitude, :longitude, :label, :start_time, :end_time, :event_title, :event_description, :fallback_url
                         def initialize(payload)
                                 @type = payload["type"]
                                 @title = payload["title"]
@@ -707,6 +739,14 @@ module Twilio
                                 @code = payload["code"]
                                 @webview_size = payload["webview_size"]
                                 @digitable_line = payload["digitable_line"]
+                                @latitude = payload["latitude"]
+                                @longitude = payload["longitude"]
+                                @label = payload["label"]
+                                @start_time = payload["start_time"]
+                                @end_time = payload["end_time"]
+                                @event_title = payload["event_title"]
+                                @event_description = payload["event_description"]
+                                @fallback_url = payload["fallback_url"]
                         end
                         def to_json(options = {})
                         {
@@ -718,6 +758,14 @@ module Twilio
                                 "code": @code,
                                 "webview_size": @webview_size,
                                 "digitable_line": @digitable_line,
+                                "latitude": @latitude,
+                                "longitude": @longitude,
+                                "label": @label,
+                                "startTime": @start_time,
+                                "endTime": @end_time,
+                                "eventTitle": @event_title,
+                                "eventDescription": @event_description,
+                                "fallbackURL": @fallback_url,
                         }.to_json(options)
                         end
                     end
