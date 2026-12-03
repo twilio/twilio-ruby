@@ -21,16 +21,32 @@ module Twilio
                 
                     class InsightsQueryRequest
                             # @param [domain]: [String] The business domain to execute the query against
+                            # @param [properties]: [QueryList.InsightsQueryRequestProperties] 
                             # @param [query]: [QueryList.QueryDefinition] 
-                        attr_accessor :domain, :query
+                        attr_accessor :domain, :properties, :query
                         def initialize(payload)
                                 @domain = payload["domain"]
+                                @properties = payload["properties"]
                                 @query = payload["query"]
                         end
                         def to_json(options = {})
                         {
                                 "domain": @domain,
+                                "properties": @properties,
                                 "query": @query,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class InsightsQueryRequestProperties
+                            # @param [timezone]: [String] Optional IANA timezone identifier used to evaluate and group time-based fields. Defaults to `UTC`.
+                        attr_accessor :timezone
+                        def initialize(payload)
+                                @timezone = payload["timezone"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "timezone": @timezone,
                         }.to_json(options)
                         end
                     end

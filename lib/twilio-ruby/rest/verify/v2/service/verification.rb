@@ -54,6 +54,7 @@ module Twilio
                     # @param [Boolean] enable_sna_client_token An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
                     # @param [RiskCheck] risk_check 
                     # @param [String] tags A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+                    # @param [String] risk_telemetry_id The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
                     # @return [VerificationInstance] Created VerificationInstance
                     def create(
                       to: nil, 
@@ -74,7 +75,8 @@ module Twilio
                       device_ip: :unset, 
                       enable_sna_client_token: :unset, 
                       risk_check: :unset, 
-                      tags: :unset
+                      tags: :unset, 
+                      risk_telemetry_id: :unset
                     )
 
                         data = Twilio::Values.of({
@@ -97,6 +99,7 @@ module Twilio
                             'EnableSnaClientToken' => enable_sna_client_token,
                             'RiskCheck' => risk_check,
                             'Tags' => tags,
+                            'Risk.TelemetryId' => risk_telemetry_id,
                         })
 
                         headers = Twilio::Values.of({'Content-Type' => 'application/x-www-form-urlencoded', })
@@ -134,6 +137,7 @@ module Twilio
                     # @param [Boolean] enable_sna_client_token An optional Boolean value to indicate the requirement of sna client token in the SNA URL invocation response for added security. This token must match in the Verification Check request to confirm phone number verification.
                     # @param [RiskCheck] risk_check 
                     # @param [String] tags A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**
+                    # @param [String] risk_telemetry_id The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**
                     # @return [VerificationInstance] Created VerificationInstance
                     def create_with_metadata(
                       to: nil, 
@@ -154,7 +158,8 @@ module Twilio
                       device_ip: :unset, 
                       enable_sna_client_token: :unset, 
                       risk_check: :unset, 
-                      tags: :unset
+                      tags: :unset, 
+                      risk_telemetry_id: :unset
                     )
 
                         data = Twilio::Values.of({
@@ -177,6 +182,7 @@ module Twilio
                             'EnableSnaClientToken' => enable_sna_client_token,
                             'RiskCheck' => risk_check,
                             'Tags' => tags,
+                            'Risk.TelemetryId' => risk_telemetry_id,
                         })
 
                         headers = Twilio::Values.of({'Content-Type' => 'application/x-www-form-urlencoded', })
@@ -455,6 +461,7 @@ module Twilio
                             'date_created' => Twilio.deserialize_iso8601_datetime(payload['date_created']),
                             'date_updated' => Twilio.deserialize_iso8601_datetime(payload['date_updated']),
                             'sna' => payload['sna'],
+                            'risk_response' => payload['risk_response'],
                             'url' => payload['url'],
                         }
 
@@ -556,6 +563,12 @@ module Twilio
                     # @return [Hash] The set of fields used for a silent network auth (`sna`) verification. Contains a single field with the URL to be invoked to verify the phone number.
                     def sna
                         @properties['sna']
+                    end
+                    
+                    ##
+                    # @return [String] The outcome of the device risk evaluation requested with `Risk.TelemetryId`. Can be: `allow`, `block`, `unavailable` (the risk engine could not be reached in time) or `error` (the risk engine returned an error). Whether a `block` is enforced depends on the service configuration: in log only mode it is recorded and the verification proceeds; when enforced, no verification is created and create returns a 403. Omitted when no evaluation was attempted, either because `Risk.TelemetryId` was not provided or because the account is not enabled for device risk evaluation.
+                    def risk_response
+                        @properties['risk_response']
                     end
                     
                     ##

@@ -24,6 +24,7 @@ module Twilio
                     @actions = nil
                     @communications = nil
                     @configurations = nil
+                    @contexts = nil
                     @conversations = nil
                     @operations = nil
                     @participants = nil
@@ -84,6 +85,27 @@ module Twilio
                         @configurations ||= ConfigurationList.new self
                     else
                         ConfigurationContext.new(self, id)
+                    end
+                end
+                ##
+                # @param [String] conversation_id 
+                # @param [String] context_id
+                # @return [Twilio::REST::Conversations::V2::ContextContext] if context_id was passed.
+                # @return [Twilio::REST::Conversations::V2::ContextList]
+                def contexts(conversation_id=:unset, context_id=:unset)
+                    if conversation_id.nil?
+                        raise ArgumentError, 'conversation_id cannot be nil'
+                    end
+                    if context_id.nil?
+                        raise ArgumentError, 'context_id cannot be nil'
+                    end
+
+                    if conversation_id == :unset && context_id == :unset
+                        @contexts ||= ContextList.new self
+                    elsif conversation_id != :unset && context_id == :unset
+                        ContextList.new(self, conversation_id: conversation_id)
+                    else
+                        ContextContext.new(self, conversation_id, context_id)
                     end
                 end
                 ##
