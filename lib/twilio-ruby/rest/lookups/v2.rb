@@ -22,6 +22,7 @@ module Twilio
                     super
                     @version = 'v2'
                     @bucket = nil
+                    @jobs = nil
                     @lookup_overrides = nil
                     @phone_numbers = nil
                     @query = nil
@@ -68,6 +69,21 @@ module Twilio
                         BucketList.new(self, field: field)
                     else
                         BucketContext.new(self, field, bucket)
+                    end
+                end
+                ##
+                # @param [String] job_sid job sid
+                # @return [Twilio::REST::Lookups::V2::JobContext] if jobSid was passed.
+                # @return [Twilio::REST::Lookups::V2::JobList]
+                def jobs(job_sid=:unset)
+                    if job_sid.nil?
+                        raise ArgumentError, 'job_sid cannot be nil'
+                    end
+
+                    if job_sid == :unset
+                        @jobs ||= JobList.new self
+                    else
+                        JobContext.new(self, job_sid)
                     end
                 end
                 ##

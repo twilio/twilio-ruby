@@ -58,6 +58,9 @@ module Twilio
                     # @param [String] passkeys_authenticator_attachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
                     # @param [String] passkeys_discoverable_credentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
                     # @param [String] passkeys_user_verification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+                    # @param [String] email_from The email address to use as the sender of Verify emails for the service.
+                    # @param [String] email_from_name The name to display as the sender of Verify emails for the service.
+                    # @param [String] email_template_id The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
                     # @param [Boolean] verify_event_subscription_enabled Whether to allow verifications from the service to reach the stream-events sinks if configured
                     # @return [ServiceInstance] Created ServiceInstance
                     def create(
@@ -86,6 +89,9 @@ module Twilio
                       passkeys_authenticator_attachment: :unset, 
                       passkeys_discoverable_credentials: :unset, 
                       passkeys_user_verification: :unset, 
+                      email_from: :unset, 
+                      email_from_name: :unset, 
+                      email_template_id: :unset, 
                       verify_event_subscription_enabled: :unset
                     )
 
@@ -115,6 +121,9 @@ module Twilio
                             'Passkeys.AuthenticatorAttachment' => passkeys_authenticator_attachment,
                             'Passkeys.DiscoverableCredentials' => passkeys_discoverable_credentials,
                             'Passkeys.UserVerification' => passkeys_user_verification,
+                            'Email.From' => email_from,
+                            'Email.FromName' => email_from_name,
+                            'Email.TemplateId' => email_template_id,
                             'VerifyEventSubscriptionEnabled' => verify_event_subscription_enabled,
                         })
 
@@ -158,6 +167,9 @@ module Twilio
                     # @param [String] passkeys_authenticator_attachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
                     # @param [String] passkeys_discoverable_credentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
                     # @param [String] passkeys_user_verification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+                    # @param [String] email_from The email address to use as the sender of Verify emails for the service.
+                    # @param [String] email_from_name The name to display as the sender of Verify emails for the service.
+                    # @param [String] email_template_id The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
                     # @param [Boolean] verify_event_subscription_enabled Whether to allow verifications from the service to reach the stream-events sinks if configured
                     # @return [ServiceInstance] Created ServiceInstance
                     def create_with_metadata(
@@ -186,6 +198,9 @@ module Twilio
                       passkeys_authenticator_attachment: :unset, 
                       passkeys_discoverable_credentials: :unset, 
                       passkeys_user_verification: :unset, 
+                      email_from: :unset, 
+                      email_from_name: :unset, 
+                      email_template_id: :unset, 
                       verify_event_subscription_enabled: :unset
                     )
 
@@ -215,6 +230,9 @@ module Twilio
                             'Passkeys.AuthenticatorAttachment' => passkeys_authenticator_attachment,
                             'Passkeys.DiscoverableCredentials' => passkeys_discoverable_credentials,
                             'Passkeys.UserVerification' => passkeys_user_verification,
+                            'Email.From' => email_from,
+                            'Email.FromName' => email_from_name,
+                            'Email.TemplateId' => email_template_id,
                             'VerifyEventSubscriptionEnabled' => verify_event_subscription_enabled,
                         })
 
@@ -383,6 +401,7 @@ module Twilio
                         @new_verify_factors = nil
                         @new_factors = nil
                         @approve_challenge = nil
+                        @ait_protection = nil
                         @verifications = nil
                         @access_tokens = nil
                         @webhooks = nil
@@ -494,6 +513,9 @@ module Twilio
                     # @param [String] passkeys_authenticator_attachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
                     # @param [String] passkeys_discoverable_credentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
                     # @param [String] passkeys_user_verification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+                    # @param [String] email_from The email address to use as the sender of Verify emails for the service.
+                    # @param [String] email_from_name The name to display as the sender of Verify emails for the service.
+                    # @param [String] email_template_id The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
                     # @param [Boolean] verify_event_subscription_enabled Whether to allow verifications from the service to reach the stream-events sinks if configured
                     # @return [ServiceInstance] Updated ServiceInstance
                     def update(
@@ -522,6 +544,9 @@ module Twilio
                       passkeys_authenticator_attachment: :unset, 
                       passkeys_discoverable_credentials: :unset, 
                       passkeys_user_verification: :unset, 
+                      email_from: :unset, 
+                      email_from_name: :unset, 
+                      email_template_id: :unset, 
                       verify_event_subscription_enabled: :unset
                     )
 
@@ -551,6 +576,9 @@ module Twilio
                             'Passkeys.AuthenticatorAttachment' => passkeys_authenticator_attachment,
                             'Passkeys.DiscoverableCredentials' => passkeys_discoverable_credentials,
                             'Passkeys.UserVerification' => passkeys_user_verification,
+                            'Email.From' => email_from,
+                            'Email.FromName' => email_from_name,
+                            'Email.TemplateId' => email_template_id,
                             'VerifyEventSubscriptionEnabled' => verify_event_subscription_enabled,
                         })
 
@@ -595,6 +623,9 @@ module Twilio
                     # @param [String] passkeys_authenticator_attachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
                     # @param [String] passkeys_discoverable_credentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
                     # @param [String] passkeys_user_verification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+                    # @param [String] email_from The email address to use as the sender of Verify emails for the service.
+                    # @param [String] email_from_name The name to display as the sender of Verify emails for the service.
+                    # @param [String] email_template_id The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
                     # @param [Boolean] verify_event_subscription_enabled Whether to allow verifications from the service to reach the stream-events sinks if configured
                     # @return [ServiceInstance] Updated ServiceInstance
                     def update_with_metadata(
@@ -623,6 +654,9 @@ module Twilio
                       passkeys_authenticator_attachment: :unset, 
                       passkeys_discoverable_credentials: :unset, 
                       passkeys_user_verification: :unset, 
+                      email_from: :unset, 
+                      email_from_name: :unset, 
+                      email_template_id: :unset, 
                       verify_event_subscription_enabled: :unset
                     )
 
@@ -652,6 +686,9 @@ module Twilio
                             'Passkeys.AuthenticatorAttachment' => passkeys_authenticator_attachment,
                             'Passkeys.DiscoverableCredentials' => passkeys_discoverable_credentials,
                             'Passkeys.UserVerification' => passkeys_user_verification,
+                            'Email.From' => email_from,
+                            'Email.FromName' => email_from_name,
+                            'Email.TemplateId' => email_template_id,
                             'VerifyEventSubscriptionEnabled' => verify_event_subscription_enabled,
                         })
 
@@ -718,6 +755,25 @@ module Twilio
                                 @version, )
                       end
                       @approve_challenge
+                    end
+                    ##
+                    # Access the ait_protection
+                    # @return [AitProtectionList]
+                    # @return [AitProtectionContext] if sid was passed.
+                    def ait_protection(channel=:unset)
+
+                        raise ArgumentError, 'channel cannot be nil' if channel.nil?
+
+                        if channel != :unset
+                            return AitProtectionContext.new(@version, @solution[:sid],channel )
+                        end
+
+                        unless @ait_protection
+                            @ait_protection = AitProtectionList.new(
+                                @version, )
+                        end
+
+                     @ait_protection
                     end
                     ##
                     # Access the verifications
@@ -1027,6 +1083,7 @@ module Twilio
                             'default_template_sid' => payload['default_template_sid'],
                             'whatsapp' => payload['whatsapp'],
                             'passkeys' => payload['passkeys'],
+                            'email' => payload['email'],
                             'verify_event_subscription_enabled' => payload['verify_event_subscription_enabled'],
                             'date_created' => Twilio.deserialize_iso8601_datetime(payload['date_created']),
                             'date_updated' => Twilio.deserialize_iso8601_datetime(payload['date_updated']),
@@ -1147,6 +1204,12 @@ module Twilio
                     end
                     
                     ##
+                    # @return [VerifyV2ServiceEmail] 
+                    def email
+                        @properties['email']
+                    end
+                    
+                    ##
                     # @return [Boolean] Whether to allow verifications from the service to reach the stream-events sinks if configured
                     def verify_event_subscription_enabled
                         @properties['verify_event_subscription_enabled']
@@ -1219,6 +1282,9 @@ module Twilio
                     # @param [String] passkeys_authenticator_attachment The Authenticator Attachment for Passkeys. This is the type of authenticator that will be used to create Passkeys. It can be empty or it can have the values `platform`, `cross-platform` or `any`.
                     # @param [String] passkeys_discoverable_credentials Indicates whether credentials must be discoverable by the authenticator. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
                     # @param [String] passkeys_user_verification The User Verification for Passkeys. This is the type of user verification that will be used to create Passkeys. It can be empty or it can have the values `required`, `preferred` or `discouraged`.
+                    # @param [String] email_from The email address to use as the sender of Verify emails for the service.
+                    # @param [String] email_from_name The name to display as the sender of Verify emails for the service.
+                    # @param [String] email_template_id The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.
                     # @param [Boolean] verify_event_subscription_enabled Whether to allow verifications from the service to reach the stream-events sinks if configured
                     # @return [ServiceInstance] Updated ServiceInstance
                     def update(
@@ -1247,6 +1313,9 @@ module Twilio
                       passkeys_authenticator_attachment: :unset, 
                       passkeys_discoverable_credentials: :unset, 
                       passkeys_user_verification: :unset, 
+                      email_from: :unset, 
+                      email_from_name: :unset, 
+                      email_template_id: :unset, 
                       verify_event_subscription_enabled: :unset
                     )
 
@@ -1276,6 +1345,9 @@ module Twilio
                             passkeys_authenticator_attachment: passkeys_authenticator_attachment, 
                             passkeys_discoverable_credentials: passkeys_discoverable_credentials, 
                             passkeys_user_verification: passkeys_user_verification, 
+                            email_from: email_from, 
+                            email_from_name: email_from_name, 
+                            email_template_id: email_template_id, 
                             verify_event_subscription_enabled: verify_event_subscription_enabled, 
                         )
                     end
@@ -1306,6 +1378,13 @@ module Twilio
                     # @return [approve_challenge] approve_challenge
                     def approve_challenge
                         context.approve_challenge
+                    end
+
+                    ##
+                    # Access the ait_protection
+                    # @return [ait_protection] ait_protection
+                    def ait_protection
+                        context.ait_protection
                     end
 
                     ##

@@ -76,6 +76,22 @@ module Twilio
                         end
                     end
 
+                    class WebUrlFilters
+                            # @param [include_patterns]: [Array<String>] Patterns a URL must match to be crawled. Empty means all URLs.
+                            # @param [exclude_patterns]: [Array<String>] Patterns that exclude a matching URL from the crawl. Exclusion wins over inclusion.
+                        attr_accessor :include_patterns, :exclude_patterns
+                        def initialize(payload)
+                                @include_patterns = payload["include_patterns"]
+                                @exclude_patterns = payload["exclude_patterns"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "includePatterns": @include_patterns,
+                                "excludePatterns": @exclude_patterns,
+                        }.to_json(options)
+                        end
+                    end
+
 
                     ##
                     # Initialize the KnowledgeList

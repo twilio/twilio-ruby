@@ -300,6 +300,101 @@ module Twilio
                         end
                     end
 
+                    class PayBoleto
+                            # @param [type]: [String] ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+                            # @param [digitable_line]: [String] The Boleto digitable line, copied to the clipboard when the user taps the Boleto button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+                            # @param [status]: [String] Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+                        attr_accessor :type, :digitable_line, :status
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @digitable_line = payload["digitable_line"]
+                                @status = payload["status"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "digitable_line": @digitable_line,
+                                "status": @status,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayOffsiteCardPay
+                            # @param [last_four_digits]: [String] The last four digits of the card, shown to the user before they confirm the payment. Must be exactly 4 digits unless it contains a variable.
+                            # @param [credential_id]: [String] The ID of the credential associated with the card, returned in the webhook sent to the merchant after the user confirms the payment.
+                        attr_accessor :last_four_digits, :credential_id
+                        def initialize(payload)
+                                @last_four_digits = payload["last_four_digits"]
+                                @credential_id = payload["credential_id"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "last_four_digits": @last_four_digits,
+                                "credential_id": @credential_id,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayPaymentLink
+                            # @param [type]: [String] ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+                            # @param [uri]: [String] The payment link, opened in the user's browser when they tap the button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+                            # @param [status]: [String] Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+                        attr_accessor :type, :uri, :status
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @uri = payload["uri"]
+                                @status = payload["status"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "uri": @uri,
+                                "status": @status,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayPaymentOffsiteCard
+                            # @param [type]: [String] OFFSITE_CARD_PAY. Variables are not supported.
+                            # @param [offsite_card_pay]: [ContentList.PayOffsiteCardPay] 
+                        attr_accessor :type, :offsite_card_pay
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @offsite_card_pay = payload["offsite_card_pay"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "offsite_card_pay": @offsite_card_pay,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayPix
+                            # @param [type]: [String] ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+                            # @param [code]: [String] The Pix code string. Required with key and key_type when type is ORDER_DETAILS.
+                            # @param [key]: [String] The Pix key value. Required with code and key_type when type is ORDER_DETAILS.
+                            # @param [key_type]: [String] CPF, CNPJ, EMAIL, PHONE or EVP. Required with code and key when type is ORDER_DETAILS.
+                            # @param [status]: [String] Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS.
+                        attr_accessor :type, :code, :key, :key_type, :status
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @code = payload["code"]
+                                @key = payload["key"]
+                                @key_type = payload["key_type"]
+                                @status = payload["status"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "code": @code,
+                                "key": @key,
+                                "key_type": @key_type,
+                                "status": @status,
+                        }.to_json(options)
+                        end
+                    end
+
                     class QuickReplyAction
                             # @param [type]: [QuickReplyActionType] 
                             # @param [title]: [String] 
@@ -489,6 +584,67 @@ module Twilio
                         end
                     end
 
+                    class TwilioPay
+                            # @param [payment_id]: [String] Unique identifier for the order or payment, provided by the business. Maximum 35 characters, using letters, digits, dot, underscore and hyphen.
+                            # @param [body]: [String] Body text of the message. Maximum 1,024 characters.
+                            # @param [merchant_name]: [String] Name of the merchant, business or seller. Maximum 64 characters.
+                            # @param [merchant_identifier]: [String] Identifier of the merchant.
+                            # @param [country_code]: [String] ISO 3166-1 alpha-2 country code, for example BR.
+                            # @param [currency_code]: [String] ISO 4217 currency code, for example BRL.
+                            # @param [items]: [String] A stringified array of items. Each item has label (maximum 60 characters), amount (not negative, up to 2 decimal places), and optionally id and quantity (not negative). For example \"[{\\\"label\\\":\\\"Apple\\\",\\\"amount\\\":\\\"3.00\\\",\\\"id\\\":\\\"apple\\\",\\\"quantity\\\":\\\"1\\\"}]\".
+                            # @param [payment_url]: [String] An http or https payment URL.
+                            # @param [pix]: [ContentList.PayPix] 
+                            # @param [boleto]: [ContentList.PayBoleto] 
+                            # @param [payment_link]: [ContentList.PayPaymentLink] 
+                            # @param [payment_offsite_card]: [ContentList.PayPaymentOffsiteCard] 
+                            # @param [order_expiration]: [String] Integer of at least 300 that sets when the order expires.
+                            # @param [order_expiration_description]: [String] Text explaining when the order expires. Maximum 120 characters.
+                            # @param [subtotal_amount]: [String] Total cost of the items.
+                            # @param [total_label]: [String] Label for the total. Maximum 60 characters.
+                            # @param [total_amount]: [String] Total cost of the items and all fees.
+                        attr_accessor :payment_id, :body, :merchant_name, :merchant_identifier, :country_code, :currency_code, :items, :payment_url, :pix, :boleto, :payment_link, :payment_offsite_card, :order_expiration, :order_expiration_description, :subtotal_amount, :total_label, :total_amount
+                        def initialize(payload)
+                                @payment_id = payload["payment_id"]
+                                @body = payload["body"]
+                                @merchant_name = payload["merchant_name"]
+                                @merchant_identifier = payload["merchant_identifier"]
+                                @country_code = payload["country_code"]
+                                @currency_code = payload["currency_code"]
+                                @items = payload["items"]
+                                @payment_url = payload["payment_url"]
+                                @pix = payload["pix"]
+                                @boleto = payload["boleto"]
+                                @payment_link = payload["payment_link"]
+                                @payment_offsite_card = payload["payment_offsite_card"]
+                                @order_expiration = payload["order_expiration"]
+                                @order_expiration_description = payload["order_expiration_description"]
+                                @subtotal_amount = payload["subtotal_amount"]
+                                @total_label = payload["total_label"]
+                                @total_amount = payload["total_amount"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "payment_id": @payment_id,
+                                "body": @body,
+                                "merchant_name": @merchant_name,
+                                "merchant_identifier": @merchant_identifier,
+                                "country_code": @country_code,
+                                "currency_code": @currency_code,
+                                "items": @items,
+                                "payment_url": @payment_url,
+                                "pix": @pix,
+                                "boleto": @boleto,
+                                "payment_link": @payment_link,
+                                "payment_offsite_card": @payment_offsite_card,
+                                "order_expiration": @order_expiration,
+                                "order_expiration_description": @order_expiration_description,
+                                "subtotal_amount": @subtotal_amount,
+                                "total_label": @total_label,
+                                "total_amount": @total_amount,
+                        }.to_json(options)
+                        end
+                    end
+
                     class TwilioQuickReply
                             # @param [body]: [String] 
                             # @param [actions]: [Array<ContentList.QuickReplyAction>] 
@@ -549,10 +705,11 @@ module Twilio
                             # @param [twilio_carousel]: [ContentList.TwilioCarousel] 
                             # @param [twilio_flows]: [ContentList.TwilioFlows] 
                             # @param [twilio_schedule]: [ContentList.TwilioSchedule] 
+                            # @param [twilio_pay]: [ContentList.TwilioPay] 
                             # @param [whatsapp_card]: [ContentList.WhatsappCard] 
                             # @param [whatsapp_authentication]: [ContentList.WhatsappAuthentication] 
                             # @param [whatsapp_flows]: [ContentList.WhatsappFlows] 
-                        attr_accessor :twilio_text, :twilio_media, :twilio_location, :twilio_list_picker, :twilio_call_to_action, :twilio_quick_reply, :twilio_card, :twilio_catalog, :twilio_carousel, :twilio_flows, :twilio_schedule, :whatsapp_card, :whatsapp_authentication, :whatsapp_flows
+                        attr_accessor :twilio_text, :twilio_media, :twilio_location, :twilio_list_picker, :twilio_call_to_action, :twilio_quick_reply, :twilio_card, :twilio_catalog, :twilio_carousel, :twilio_flows, :twilio_schedule, :twilio_pay, :whatsapp_card, :whatsapp_authentication, :whatsapp_flows
                         def initialize(payload)
                                 @twilio_text = payload["twilio_text"]
                                 @twilio_media = payload["twilio_media"]
@@ -565,6 +722,7 @@ module Twilio
                                 @twilio_carousel = payload["twilio_carousel"]
                                 @twilio_flows = payload["twilio_flows"]
                                 @twilio_schedule = payload["twilio_schedule"]
+                                @twilio_pay = payload["twilio_pay"]
                                 @whatsapp_card = payload["whatsapp_card"]
                                 @whatsapp_authentication = payload["whatsapp_authentication"]
                                 @whatsapp_flows = payload["whatsapp_flows"]
@@ -582,6 +740,7 @@ module Twilio
                                 "twilio/carousel": @twilio_carousel,
                                 "twilio/flows": @twilio_flows,
                                 "twilio/schedule": @twilio_schedule,
+                                "twilio/pay": @twilio_pay,
                                 "whatsapp/card": @whatsapp_card,
                                 "whatsapp/authentication": @whatsapp_authentication,
                                 "whatsapp/flows": @whatsapp_flows,
@@ -949,6 +1108,101 @@ module Twilio
                         end
                     end
 
+                    class PayBoleto
+                            # @param [type]: [String] ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+                            # @param [digitable_line]: [String] The Boleto digitable line, copied to the clipboard when the user taps the Boleto button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+                            # @param [status]: [String] Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+                        attr_accessor :type, :digitable_line, :status
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @digitable_line = payload["digitable_line"]
+                                @status = payload["status"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "digitable_line": @digitable_line,
+                                "status": @status,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayOffsiteCardPay
+                            # @param [last_four_digits]: [String] The last four digits of the card, shown to the user before they confirm the payment. Must be exactly 4 digits unless it contains a variable.
+                            # @param [credential_id]: [String] The ID of the credential associated with the card, returned in the webhook sent to the merchant after the user confirms the payment.
+                        attr_accessor :last_four_digits, :credential_id
+                        def initialize(payload)
+                                @last_four_digits = payload["last_four_digits"]
+                                @credential_id = payload["credential_id"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "last_four_digits": @last_four_digits,
+                                "credential_id": @credential_id,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayPaymentLink
+                            # @param [type]: [String] ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+                            # @param [uri]: [String] The payment link, opened in the user's browser when they tap the button. Required when type is ORDER_DETAILS, and not allowed when type is ORDER_STATUS.
+                            # @param [status]: [String] Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS, and not allowed when type is ORDER_DETAILS.
+                        attr_accessor :type, :uri, :status
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @uri = payload["uri"]
+                                @status = payload["status"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "uri": @uri,
+                                "status": @status,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayPaymentOffsiteCard
+                            # @param [type]: [String] OFFSITE_CARD_PAY. Variables are not supported.
+                            # @param [offsite_card_pay]: [ContentList.PayOffsiteCardPay] 
+                        attr_accessor :type, :offsite_card_pay
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @offsite_card_pay = payload["offsite_card_pay"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "offsite_card_pay": @offsite_card_pay,
+                        }.to_json(options)
+                        end
+                    end
+
+                    class PayPix
+                            # @param [type]: [String] ORDER_DETAILS or ORDER_STATUS. Variables are not supported.
+                            # @param [code]: [String] The Pix code string. Required with key and key_type when type is ORDER_DETAILS.
+                            # @param [key]: [String] The Pix key value. Required with code and key_type when type is ORDER_DETAILS.
+                            # @param [key_type]: [String] CPF, CNPJ, EMAIL, PHONE or EVP. Required with code and key when type is ORDER_DETAILS.
+                            # @param [status]: [String] Order status, one of pending, processing, partially-shipped, shipped, completed or canceled. Required when type is ORDER_STATUS.
+                        attr_accessor :type, :code, :key, :key_type, :status
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @code = payload["code"]
+                                @key = payload["key"]
+                                @key_type = payload["key_type"]
+                                @status = payload["status"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "code": @code,
+                                "key": @key,
+                                "key_type": @key_type,
+                                "status": @status,
+                        }.to_json(options)
+                        end
+                    end
+
                     class QuickReplyAction
                             # @param [type]: [QuickReplyActionType] 
                             # @param [title]: [String] 
@@ -1138,6 +1392,67 @@ module Twilio
                         end
                     end
 
+                    class TwilioPay
+                            # @param [payment_id]: [String] Unique identifier for the order or payment, provided by the business. Maximum 35 characters, using letters, digits, dot, underscore and hyphen.
+                            # @param [body]: [String] Body text of the message. Maximum 1,024 characters.
+                            # @param [merchant_name]: [String] Name of the merchant, business or seller. Maximum 64 characters.
+                            # @param [merchant_identifier]: [String] Identifier of the merchant.
+                            # @param [country_code]: [String] ISO 3166-1 alpha-2 country code, for example BR.
+                            # @param [currency_code]: [String] ISO 4217 currency code, for example BRL.
+                            # @param [items]: [String] A stringified array of items. Each item has label (maximum 60 characters), amount (not negative, up to 2 decimal places), and optionally id and quantity (not negative). For example \"[{\\\"label\\\":\\\"Apple\\\",\\\"amount\\\":\\\"3.00\\\",\\\"id\\\":\\\"apple\\\",\\\"quantity\\\":\\\"1\\\"}]\".
+                            # @param [payment_url]: [String] An http or https payment URL.
+                            # @param [pix]: [ContentList.PayPix] 
+                            # @param [boleto]: [ContentList.PayBoleto] 
+                            # @param [payment_link]: [ContentList.PayPaymentLink] 
+                            # @param [payment_offsite_card]: [ContentList.PayPaymentOffsiteCard] 
+                            # @param [order_expiration]: [String] Integer of at least 300 that sets when the order expires.
+                            # @param [order_expiration_description]: [String] Text explaining when the order expires. Maximum 120 characters.
+                            # @param [subtotal_amount]: [String] Total cost of the items.
+                            # @param [total_label]: [String] Label for the total. Maximum 60 characters.
+                            # @param [total_amount]: [String] Total cost of the items and all fees.
+                        attr_accessor :payment_id, :body, :merchant_name, :merchant_identifier, :country_code, :currency_code, :items, :payment_url, :pix, :boleto, :payment_link, :payment_offsite_card, :order_expiration, :order_expiration_description, :subtotal_amount, :total_label, :total_amount
+                        def initialize(payload)
+                                @payment_id = payload["payment_id"]
+                                @body = payload["body"]
+                                @merchant_name = payload["merchant_name"]
+                                @merchant_identifier = payload["merchant_identifier"]
+                                @country_code = payload["country_code"]
+                                @currency_code = payload["currency_code"]
+                                @items = payload["items"]
+                                @payment_url = payload["payment_url"]
+                                @pix = payload["pix"]
+                                @boleto = payload["boleto"]
+                                @payment_link = payload["payment_link"]
+                                @payment_offsite_card = payload["payment_offsite_card"]
+                                @order_expiration = payload["order_expiration"]
+                                @order_expiration_description = payload["order_expiration_description"]
+                                @subtotal_amount = payload["subtotal_amount"]
+                                @total_label = payload["total_label"]
+                                @total_amount = payload["total_amount"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "payment_id": @payment_id,
+                                "body": @body,
+                                "merchant_name": @merchant_name,
+                                "merchant_identifier": @merchant_identifier,
+                                "country_code": @country_code,
+                                "currency_code": @currency_code,
+                                "items": @items,
+                                "payment_url": @payment_url,
+                                "pix": @pix,
+                                "boleto": @boleto,
+                                "payment_link": @payment_link,
+                                "payment_offsite_card": @payment_offsite_card,
+                                "order_expiration": @order_expiration,
+                                "order_expiration_description": @order_expiration_description,
+                                "subtotal_amount": @subtotal_amount,
+                                "total_label": @total_label,
+                                "total_amount": @total_amount,
+                        }.to_json(options)
+                        end
+                    end
+
                     class TwilioQuickReply
                             # @param [body]: [String] 
                             # @param [actions]: [Array<ContentList.QuickReplyAction>] 
@@ -1198,10 +1513,11 @@ module Twilio
                             # @param [twilio_carousel]: [ContentList.TwilioCarousel] 
                             # @param [twilio_flows]: [ContentList.TwilioFlows] 
                             # @param [twilio_schedule]: [ContentList.TwilioSchedule] 
+                            # @param [twilio_pay]: [ContentList.TwilioPay] 
                             # @param [whatsapp_card]: [ContentList.WhatsappCard] 
                             # @param [whatsapp_authentication]: [ContentList.WhatsappAuthentication] 
                             # @param [whatsapp_flows]: [ContentList.WhatsappFlows] 
-                        attr_accessor :twilio_text, :twilio_media, :twilio_location, :twilio_list_picker, :twilio_call_to_action, :twilio_quick_reply, :twilio_card, :twilio_catalog, :twilio_carousel, :twilio_flows, :twilio_schedule, :whatsapp_card, :whatsapp_authentication, :whatsapp_flows
+                        attr_accessor :twilio_text, :twilio_media, :twilio_location, :twilio_list_picker, :twilio_call_to_action, :twilio_quick_reply, :twilio_card, :twilio_catalog, :twilio_carousel, :twilio_flows, :twilio_schedule, :twilio_pay, :whatsapp_card, :whatsapp_authentication, :whatsapp_flows
                         def initialize(payload)
                                 @twilio_text = payload["twilio_text"]
                                 @twilio_media = payload["twilio_media"]
@@ -1214,6 +1530,7 @@ module Twilio
                                 @twilio_carousel = payload["twilio_carousel"]
                                 @twilio_flows = payload["twilio_flows"]
                                 @twilio_schedule = payload["twilio_schedule"]
+                                @twilio_pay = payload["twilio_pay"]
                                 @whatsapp_card = payload["whatsapp_card"]
                                 @whatsapp_authentication = payload["whatsapp_authentication"]
                                 @whatsapp_flows = payload["whatsapp_flows"]
@@ -1231,6 +1548,7 @@ module Twilio
                                 "twilio/carousel": @twilio_carousel,
                                 "twilio/flows": @twilio_flows,
                                 "twilio/schedule": @twilio_schedule,
+                                "twilio/pay": @twilio_pay,
                                 "whatsapp/card": @whatsapp_card,
                                 "whatsapp/authentication": @whatsapp_authentication,
                                 "whatsapp/flows": @whatsapp_flows,

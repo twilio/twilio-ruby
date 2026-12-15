@@ -27,6 +27,7 @@ module Twilio
                     @compliance_signals_check = nil
                     @credentials = nil
                     @messaging_geopermissions = nil
+                    @messaging_geopermissions_inheritance = nil
                     @messaging_sms_pumping_protection = nil
                     @safelist = nil
                     @secondary_auth_token = nil
@@ -70,6 +71,11 @@ module Twilio
                 # @return [Twilio::REST::Accounts::V1::MessagingGeopermissionsList]
                 def messaging_geopermissions
                     @messaging_geopermissions ||= MessagingGeopermissionsList.new self
+                end
+                ##
+                # @return [Twilio::REST::Accounts::V1::messagingGeopermissionsInheritanceContext]
+                def messaging_geopermissions_inheritance
+                    @messaging_geopermissions_inheritance ||= MessagingGeopermissionsInheritanceContext.new self
                 end
                 ##
                 # @return [Twilio::REST::Accounts::V1::MessagingSmsPumpingProtectionList]
