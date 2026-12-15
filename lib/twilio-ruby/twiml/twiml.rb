@@ -77,8 +77,15 @@ module Twilio
           keys.each do |key|
             value = @attrs[key]
 
-            value_is_boolean = value.is_a?(TrueClass) || value.is_a?(FalseClass)
-            elem[key] = value_is_boolean ? value.to_s.downcase : value.to_s
+            elem[key] = case value
+                        when TrueClass, FalseClass
+                          value.to_s.downcase
+                        when Array
+                          # Multi-valued attributes (e.g. statusCallbackEvent) are space-delimited
+                          value.join(' ')
+                        else
+                          value.to_s
+                        end
           end
 
           @verbs.each do |verb|
