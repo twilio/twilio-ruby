@@ -650,6 +650,54 @@ describe Twilio::TwiML::VoiceResponse do
       expect(doc).to be_equivalent_to(expected_doc).respecting_element_order
     end
 
+    it 'should allow Dial.number with an array of status_callback_event' do
+      expected_doc = parse <<-XML
+        <Response>
+          <Dial>
+            <Number statusCallback="http://example.com" statusCallbackEvent="initiated ringing">1231231234</Number>
+          </Dial>
+        </Response>
+      XML
+      dial = Twilio::TwiML::Dial.new
+      dial.number('1231231234', status_callback: 'http://example.com', status_callback_event: %w[initiated ringing])
+
+      response = Twilio::TwiML::VoiceResponse.new
+      response.append(dial)
+      doc = parse(response)
+      expect(doc).to be_equivalent_to(expected_doc).respecting_element_order
+      expect(response.to_s).to include('statusCallbackEvent="initiated ringing"')
+    end
+
+    it 'should serialize array attributes as space-delimited values' do
+      twiml = Twilio::TwiML::VoiceResponse.new
+      twiml.add_child('alexa', events: %w[initiated ringing], languages: [:en, :fr], channels: [1, 2], flags: [true, false])
+
+      alexa = parse(twiml).at_xpath('//alexa')
+      expect(alexa['events']).to eq('initiated ringing')
+      expect(alexa['languages']).to eq('en fr')
+      expect(alexa['channels']).to eq('1 2')
+      expect(alexa['flags']).to eq('true false')
+    end
+
+    it 'should serialize an empty array attribute as an empty string' do
+      twiml = Twilio::TwiML::VoiceResponse.new
+      twiml.add_child('alexa', events: [])
+
+      alexa = parse(twiml).at_xpath('//alexa')
+      expect(alexa['events']).to eq('')
+    end
+
+    it 'should not change how non-array attributes are serialized' do
+      twiml = Twilio::TwiML::VoiceResponse.new
+      twiml.add_child('alexa', events: 'initiated ringing', omnipresent: true, absent: false, count: 3)
+
+      alexa = parse(twiml).at_xpath('//alexa')
+      expect(alexa['events']).to eq('initiated ringing')
+      expect(alexa['omnipresent']).to eq('true')
+      expect(alexa['absent']).to eq('false')
+      expect(alexa['count']).to eq('3')
+    end
+
     it 'should allow Dial.conference' do
       expected_doc = parse <<-XML
         <Response>
