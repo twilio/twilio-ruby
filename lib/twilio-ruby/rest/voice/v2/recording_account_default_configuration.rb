@@ -73,6 +73,25 @@ module Twilio
                         end
                     end
 
+                    class VoiceV2ConfigurationRecordingMediaTransformation
+                            # @param [type]: [String] The type of media transformation.
+                            # @param [media_transformation_id]: [String] The ID of the media transformation.
+                            # @param [description]: [String] The description of the media transformation.
+                        attr_accessor :type, :media_transformation_id, :description
+                        def initialize(payload)
+                                @type = payload["type"]
+                                @media_transformation_id = payload["media_transformation_id"]
+                                @description = payload["description"]
+                        end
+                        def to_json(options = {})
+                        {
+                                "type": @type,
+                                "mediaTransformationId": @media_transformation_id,
+                                "description": @description,
+                        }.to_json(options)
+                        end
+                    end
+
                     class VoiceV2ConfigurationRecordingStatusCallback
                             # @param [url]: [String] The recording status callback URL.
                             # @param [method]: [String] The recording status callback method.

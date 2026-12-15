@@ -63,8 +63,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.CreateConfigurationRequestStatusCallbacks>] A list of webhook configurations.
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.CreateConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -74,6 +75,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -86,6 +88,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -180,8 +183,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.UpdateConfigurationRequestStatusCallbacks>] 
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.PatchConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -191,6 +195,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -203,6 +208,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -246,8 +252,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.UpdateConfigurationRequestStatusCallbacks>] 
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.CreateConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -257,6 +264,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -269,6 +277,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -386,8 +395,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.CreateConfigurationRequestStatusCallbacks>] A list of webhook configurations.
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.CreateConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -397,6 +407,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -409,6 +420,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -503,8 +515,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.UpdateConfigurationRequestStatusCallbacks>] 
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.PatchConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -514,6 +527,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -526,6 +540,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -569,8 +584,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.UpdateConfigurationRequestStatusCallbacks>] 
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.CreateConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -580,6 +596,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -592,6 +609,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -709,8 +727,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.CreateConfigurationRequestStatusCallbacks>] A list of webhook configurations.
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.CreateConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -720,6 +739,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -732,6 +752,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -826,8 +847,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.UpdateConfigurationRequestStatusCallbacks>] 
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.PatchConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -837,6 +859,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -849,6 +872,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end
@@ -892,8 +916,9 @@ module Twilio
                             # @param [status_callbacks]: [Array<ConfigurationList.UpdateConfigurationRequestStatusCallbacks>] 
                             # @param [intelligence_configuration_ids]: [Array<String>] A list of Conversational Intelligence configuration IDs.
                             # @param [memory_extraction_enabled]: [Boolean] Whether memory extraction is enabled for conversations under this configuration. Defaults to false.
+                            # @param [redaction_configuration_id]: [String] The ID of the redaction configuration applied to communications in this configuration's conversations.
                             # @param [conversations_v1_bridge]: [ConfigurationList.CreateConfigurationRequestConversationsV1Bridge] 
-                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :conversations_v1_bridge
+                        attr_accessor :display_name, :description, :conversation_grouping_type, :memory_store_id, :channel_settings, :status_callbacks, :intelligence_configuration_ids, :memory_extraction_enabled, :redaction_configuration_id, :conversations_v1_bridge
                         def initialize(payload)
                                 @display_name = payload["display_name"]
                                 @description = payload["description"]
@@ -903,6 +928,7 @@ module Twilio
                                 @status_callbacks = payload["status_callbacks"]
                                 @intelligence_configuration_ids = payload["intelligence_configuration_ids"]
                                 @memory_extraction_enabled = payload["memory_extraction_enabled"]
+                                @redaction_configuration_id = payload["redaction_configuration_id"]
                                 @conversations_v1_bridge = payload["conversations_v1_bridge"]
                         end
                         def to_json(options = {})
@@ -915,6 +941,7 @@ module Twilio
                                 "statusCallbacks": @status_callbacks,
                                 "intelligenceConfigurationIds": @intelligence_configuration_ids,
                                 "memoryExtractionEnabled": @memory_extraction_enabled,
+                                "redactionConfigurationId": @redaction_configuration_id,
                                 "conversationsV1Bridge": @conversations_v1_bridge,
                         }.to_json(options)
                         end

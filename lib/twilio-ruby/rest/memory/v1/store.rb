@@ -671,7 +671,7 @@ module Twilio
                     end
                     
                     ##
-                    # @return [String] The ID of the associated intelligence service that was provisioned for memory extraction.
+                    # @return [String] Deprecated and always null.
                     def intelligence_service_id
                         @properties['intelligence_service_id']
                     end
