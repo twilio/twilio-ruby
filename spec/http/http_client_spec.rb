@@ -166,4 +166,52 @@ describe Twilio::HTTP::Client do
       end
     end
   end
+
+  context 'when a 4XX response has a non-JSON body' do
+    let(:faraday_connection) { Faraday::Connection.new }
+    let(:html_body) { '<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1></body></html>' }
+
+    before do
+      allow(Faraday).to receive(:new).and_return(faraday_connection)
+    end
+
+    [400, 403, 404, 408, 429].each do |status_code|
+      it "keeps a last_response for a #{status_code} response" do
+        allow(faraday_connection).to receive(:send).and_return(double('response', status: status_code, body: html_body, headers: { 'content-type' => 'text/html' }))
+
+        response = @client.request('host', 'port', 'GET', 'url', nil, nil, {}, ['a', 'b'])
+
+        expect(response.status_code).to eq(status_code)
+        expect(response.body).to eq({})
+        expect(@client.last_response).to be(response)
+      end
+    end
+
+    it 'raises a RestError with the status code through a REST client' do
+      allow(faraday_connection).to receive(:send).and_return(double('response', status: 404, body: html_body, headers: {}))
+      rest_client = Twilio::REST::Client.new("AC#{'a' * 32}", 'AUTHTOKEN')
+      rest_client.http_client = @client
+
+      expect {
+        rest_client.lookups.v1.phone_numbers('+15017122661').fetch
+      }.to raise_error { |error|
+        expect(error).to be_a(Twilio::REST::RestError)
+        expect(error.status_code).to eq(404)
+        expect(error.code).to eq(404)
+      }
+      expect(@client.last_response).to_not be_nil
+      expect(@client.last_response.status_code).to eq(404)
+    end
+
+    it 'still rejects a malformed body on a successful response' do
+      allow(faraday_connection).to receive(:send).and_return(double('response', status: 201, body: html_body, headers: {}))
+      rest_client = Twilio::REST::Client.new("AC#{'a' * 32}", 'AUTHTOKEN')
+      rest_client.http_client = @client
+
+      expect {
+        rest_client.api.v2010.accounts.create(friendly_name: 'friendly_name')
+      }.to raise_error(JSON::ParserError)
+      expect(@client.last_response).to be_nil
+    end
+  end
 end
