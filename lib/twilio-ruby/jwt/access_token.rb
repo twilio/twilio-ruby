@@ -60,7 +60,9 @@ module Twilio
       def _generate_payload
         now = Time.now.to_i
         grants = {}
-        grants[:identity] = @identity if @identity
+        # The identity grant must be a string; coerce numeric identities (e.g. integer user IDs)
+        # so they are not encoded as JSON numbers.
+        grants[:identity] = @identity.to_s if @identity
 
         @grants.each { |grant| grants[grant._key] = grant._generate_payload } unless @grants.empty?
 

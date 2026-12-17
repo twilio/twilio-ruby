@@ -34,6 +34,19 @@ describe Twilio::JWT::AccessToken do
       expect(payload['grants']).to eq({'identity' => 'test-identity'})
     end
 
+    it 'integer identity should be a string in the grants' do
+      scat = Twilio::JWT::AccessToken.new 'AC123', 'SK123', 'secret', identity: 12_345
+      payload, _ = JWT.decode scat.to_s, 'secret'
+      expect(payload['grants']).to eq({'identity' => '12345'})
+    end
+
+    it 'integer identity assigned after initialization should be a string in the grants' do
+      scat = Twilio::JWT::AccessToken.new 'AC123', 'SK123', 'secret'
+      scat.identity = 12_345
+      payload, _ = JWT.decode scat.to_s, 'secret'
+      expect(payload['grants']).to eq({'identity' => '12345'})
+    end
+
     it 'grants during initialization' do
       room_grant = Twilio::JWT::AccessToken::VideoGrant.new
       room_grant.room = 'RM123'
