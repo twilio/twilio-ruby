@@ -18,7 +18,14 @@ describe Twilio::JWT::AccessToken do
       scat = Twilio::JWT::AccessToken.new 'AC123', 'SK123', 'secret'
       _, headers = JWT.decode scat.to_s, 'secret'
       expect(headers['cty']).to eq('twilio-fpa;v=1')
-      expect(headers['twr']).to be_nil
+      expect(headers).not_to have_key('twr')
+    end
+
+    it 'should omit the region header when region is an empty string' do
+      scat = Twilio::JWT::AccessToken.new 'AC123', 'SK123', 'secret', region: ''
+      _, headers = JWT.decode scat.to_s, 'secret'
+      expect(headers['cty']).to eq('twilio-fpa;v=1')
+      expect(headers).not_to have_key('twr')
     end
 
     it 'should add the proper headers with region' do

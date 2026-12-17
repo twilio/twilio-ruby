@@ -79,7 +79,7 @@ module Twilio
           cty: 'twilio-fpa;v=1'
         }
 
-        headers[:twr] = region unless region&.nil?
+        headers[:twr] = region unless region.to_s.empty?
 
         headers
       end
